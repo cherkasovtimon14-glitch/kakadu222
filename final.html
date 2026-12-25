@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAKADU-111</title>
+<style>
+  body {
+    background: #000;
+    color: #fff;
+    font-family: monospace;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  #lock {
+    max-width: 400px;
+  }
+  #hidden {
+    display: none;
+    max-width: 700px;
+    width: 100%;
+  }
+  input, button {
+    font-family: monospace;
+    font-size: 18px;
+    padding: 10px 14px;
+    margin: 6px;
+    background: #050a0f;
+    color: #00ffb4;
+    border: 1px solid #00ffb4;
+    border-radius: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+  #err {
+    color: #ff4d4d;
+    min-height: 24px;
+  }
+  .preview {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+    filter: grayscale(100%) contrast(1.1);
+  }
+  h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin: 10px 0;
+    color: #00ffb4;
+  }
+  .thanks {
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin: 15px 0;
+  }
+  .tg {
+    margin-top: 25px;
+    font-size: 18px;
+  }
+  .tg a {
+    color: #ffdc64;
+    text-decoration: none;
+    border-bottom: 1px dashed #ffdc64;
+  }
+  .sub {
+    color: #888;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <p>ВВЕДИ ПАРОЛЬ</p>
+  <input id="pwd" type="password" autocomplete="off">
+  <button onclick="check()">OK</button>
+  <p id="err"></p>
+</div>
+
+<div id="hidden">
+  <img src="kakadu.jpg" alt="KAKADU-111" class="preview">
+  <h1>KAKADU-111</h1>
+  <div class="thanks">СПАСИБО ЗА ИГРУ</div>
+  <div class="tg">
+    ПИШИ В ТЕЛЕГРАМ: <a href="https://t.me/Bountai" target="_blank">@Bountai</a>
+  </div>
+  <div class="sub">Я СКАЖУ, ЧТО ДЕЛАТЬ ДАЛЬШЕ</div>
+</div>
+
+<script>
+  function check() {
+    var p = document.getElementById("pwd").value.trim();
+    if (p === "26347245*:№?*(АР№") {
+      document.getElementById("lock").style.display = "none";
+      document.getElementById("hidden").style.display = "block";
+    } else {
+      document.getElementById("err").textContent = "НЕВЕРНО";
+    }
+  }
+  // Чтобы можно было нажать Enter
+  document.getElementById("pwd").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") check();
+  });
+</script>
+
+</body>
+</html>
